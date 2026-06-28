@@ -1,0 +1,31 @@
+.app {
+  /* fill */
+}
+
+.font-lead {
+  font-family: Sora, sans-serif;
+  font-size: 4rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.012rem;
+}
+
+.font-body {
+  font-family: Inter, sans-serif;
+  font-size: 1.8rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2778;
+  letter-spacing: -0.002rem;
+}
+
+.font-caption {
+  font-family: Sora, sans-serif;
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}

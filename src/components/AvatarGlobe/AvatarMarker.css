@@ -1,0 +1,86 @@
+.avatar-marker {
+  --progress-reveal: 1;
+  --fade-min-scale: 0.25;
+  --order: auto;
+
+  position: relative;
+  z-index: var(--order, auto);
+  width: 4.8rem;
+  height: 4.8rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transform-origin: center center;
+  user-select: none;
+  pointer-events: none;
+  opacity: var(--progress-reveal);
+  transform: scale(
+    calc(
+      var(--fade-min-scale) + var(--progress-reveal) *
+        (1 - var(--fade-min-scale))
+    )
+  );
+
+  & > * {
+    transition:
+      opacity 0.3s ease,
+      transform 0s ease 0.3s;
+    opacity: 0;
+    transform: scale(0);
+    will-change: opacity, transform;
+
+    .overlay-visible & {
+      opacity: 1;
+      transform: scale(1);
+      transition-duration: 0.8s;
+      transition-delay: calc(var(--intro-order, 0) * 0.05s);
+    }
+  }
+}
+
+.avatar-marker__media {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(40deg, #e38da570 -4.51%, #6a21377c 97.28%);
+  backdrop-filter: blur(8px);
+  position: relative;
+
+  &:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: linear-gradient(135deg, #e38da5cf, transparent);
+    border-radius: inherit;
+    mask:
+      conic-gradient(#000 0 0) content-box exclude,
+      conic-gradient(#000 0 0);
+  }
+}
+
+.avatar-marker--dot {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.avatar-marker__dot {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-image: radial-gradient(
+    circle at 50% 50%,
+    #fff 33%,
+    transparent 33%
+  );
+  background-color: #ffffff68;
+  display: block;
+}
+
+.avatar-marker__image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: contain;
+  display: block;
+}

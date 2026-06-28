@@ -1,0 +1,4 @@
+.text-reveal__word {
+  display: inline-block;
+  will-change: opacity, filter, transform;
+}
